@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+@config '../tailwind.config.js';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Paleta Copa 5 Torneos */
+  --color-obsidian: #15070a;
+  --color-coffee: #1a090d;
+  --color-plum-surface: #241319;
+  --color-mauve: #52414c;
+  --color-mauve-soft: #a89a9f;
+  --color-evergreen: #19381f;
+  --color-lime: #c5d86d;
+  --color-cinnamon: #c57b57;
+
+  /* Alias semánticos */
+  --color-primary: #c5d86d;
+  --color-primary-foreground: #15070a;
+  --color-secondary: #c57b57;
+  --color-secondary-foreground: #26130b;
+  --color-tertiary: #a89a9f;
+  --color-tertiary-foreground: #f5f5f5;
+
+  --animate-fade-in-up: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+html {
+  color-scheme: dark;
+  accent-color: #c5d86d;
+  scrollbar-color: #52414c #15070a;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100svh;
+}
+
+body {
+  margin: 0;
+  background-color: #15070a;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* ==========================================================================
+   Tema "Copa 5 Torneos" — Bases oscuras cálidas (#15070a / #241319) + #c5d86d
+   ========================================================================== */
+:root,
+.dark,
+[data-theme='dark'],
+:host(.dark),
+:host([data-theme='dark']) {
+  --background: #15070a;
+  --foreground: #f5f5f5;
+  --background-secondary: #1a090d;
+  --background-tertiary: #241319;
+
+  --surface: #241319;
+  --surface-foreground: #f5f5f5;
+  --surface-secondary: #2e1921;
+  --surface-secondary-foreground: #f5f5f5;
+  --surface-tertiary: #3a202a;
+  --surface-tertiary-foreground: #f5f5f5;
+
+  --overlay: #241319;
+  --overlay-foreground: #f5f5f5;
+
+  --muted: #a89a9f;
+  --default: #2e1921;
+  --default-foreground: #f5f5f5;
+  --default-hover: color-mix(in oklab, var(--foreground) 6%, var(--default) 94%);
+
+  --focus: #c5d86d;
+
+  --accent: #c5d86d;
+  --accent-foreground: #15070a;
+  --accent-hover: color-mix(in oklab, var(--accent-foreground) 8%, var(--accent) 92%);
+
+  --success: #c5d86d;
+  --success-foreground: #15070a;
+  --warning: #c57b57;
+  --warning-foreground: #15070a;
+  --danger: #ef4444;
+  --danger-foreground: #fafafa;
+
+  --segment: #c5d86d;
+  --segment-foreground: #15070a;
+
+  --border: rgba(255, 255, 255, 0.14);
+  --separator: rgba(255, 255, 255, 0.12);
+  --link: var(--accent);
+
+  --field-background: #241319;
+  --field-foreground: #f5f5f5;
+  --field-placeholder: var(--muted);
+  --field-border: rgba(255, 255, 255, 0.2);
+
+  --backdrop: rgba(12, 4, 6, 0.72);
+}
+
+.modal-backdrop {
+  background: var(--backdrop);
+}
+
+/* Tiras horizontales de pestañas/filtros móviles sin barra visual intrusiva */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.react-aria-ModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-index-overlay, 100000) + 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: clamp(0.5rem, 3vw, 1.5rem);
+}
+
+.react-aria-Popover,
+.select__popover,
+.combo-box__popover,
+.date-picker__popover,
+[data-slot='popover'] {
+  z-index: 200000 !important;
+  background-color: #241319;
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.16);
+}
